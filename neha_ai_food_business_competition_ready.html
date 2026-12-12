@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="Neha Ishfaq — AI for Food Business. An interactive innovation lab for demand forecasting, inventory intelligence and resilient food supply chains.">
+<title>Neha Ishfaq | AI Food Business Innovation Lab</title>
+<style>
+:root{
+  --bg:#07111f;--bg2:#0b1728;--panel:#101f33;--panel2:#14263d;
+  --line:rgba(155,190,224,.16);--text:#edf6ff;--muted:#9aadc4;
+  --cyan:#5de1e8;--mint:#b8f28a;--violet:#a99bff;--amber:#ffc878;
+  --red:#ff8f91;--radius:22px;--shadow:0 24px 70px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,rgba(50,107,150,.24),transparent 36%),radial-gradient(ellipse at 0% 35%,rgba(67,74,145,.12),transparent 32%),var(--bg);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 75%);z-index:-1}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1180px,92%);margin:auto}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(7,17,31,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.08em;font-size:.91rem}
+.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#06131f;background:linear-gradient(135deg,var(--cyan),var(--mint));font-weight:950;box-shadow:0 0 28px rgba(93,225,232,.2)}
+.brand span:last-child{color:var(--cyan)}
+.navlinks{display:flex;gap:23px;color:var(--muted);font-size:.88rem}
+.navlinks a{transition:color .2s}.navlinks a:hover{color:var(--cyan)}
+.nav-cta,.btn{border:0;border-radius:12px;padding:11px 17px;background:linear-gradient(110deg,var(--cyan),#a7f2d5);color:#06131e;font-weight:850;box-shadow:0 9px 26px rgba(93,225,232,.12);transition:transform .2s,filter .2s}
+.nav-cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn.secondary{background:rgba(255,255,255,.035);border:1px solid var(--line);color:var(--text);box-shadow:none}
+.btn.small{padding:8px 12px;font-size:.83rem}
+.menu-btn{display:none;background:transparent;border:1px solid var(--line);color:var(--text);padding:8px 11px;border-radius:10px}
+.hero{min-height:610px;padding:76px 0 64px;display:grid;grid-template-columns:1.03fr .97fr;gap:48px;align-items:center}
+.eyebrow{color:var(--cyan);font-size:.73rem;letter-spacing:.19em;font-weight:850;text-transform:uppercase}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5.6rem);line-height:.99;letter-spacing:-.065em;margin:17px 0 22px;max-width:690px}
+.gradient-text{background:linear-gradient(100deg,var(--cyan),var(--mint) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#b3c4d8;font-size:1.08rem;max-width:620px}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin:26px 0 25px}
+.trust-line{display:flex;gap:17px;flex-wrap:wrap;color:var(--muted);font-size:.8rem}
+.trust-line span:before{content:"✦";color:var(--mint);margin-right:7px}
+.hero-visual{min-height:440px;position:relative;display:grid;place-items:center;isolation:isolate}
+.glow{position:absolute;width:330px;height:330px;border-radius:50%;background:rgba(65,205,219,.12);filter:blur(55px);z-index:-1}
+.orbit-wrap{width:min(100%,470px);height:420px;position:relative;display:grid;place-items:center;perspective:1000px}
+.orbit-ring{position:absolute;width:310px;height:310px;border:1px solid rgba(93,225,232,.45);border-radius:50%;transform:rotateX(68deg) rotateZ(-22deg);box-shadow:0 0 55px rgba(93,225,232,.1),inset 0 0 35px rgba(93,225,232,.06);animation:orbitSpin 24s linear infinite}
+.orbit-ring.r2{width:390px;height:390px;border-color:rgba(169,155,255,.28);transform:rotateX(68deg) rotateZ(40deg);animation-direction:reverse;animation-duration:32s}
+.orbit-ring:before,.orbit-ring:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:var(--mint);box-shadow:0 0 24px var(--mint)}
+.orbit-ring:before{top:16%;left:14%}.orbit-ring:after{right:12%;bottom:18%;background:var(--violet);box-shadow:0 0 24px var(--violet)}
+.ai-core{width:142px;height:142px;border-radius:35px;display:grid;place-items:center;font-size:3rem;font-weight:950;color:#071522;background:linear-gradient(145deg,var(--cyan),var(--violet));box-shadow:0 0 75px rgba(93,225,232,.34),inset 0 2px 4px rgba(255,255,255,.5);transform:rotateX(8deg) rotateZ(-5deg);animation:float 5s ease-in-out infinite}
+.float-card{position:absolute;background:rgba(14,31,51,.88);border:1px solid var(--line);backdrop-filter:blur(14px);padding:12px 15px;border-radius:15px;box-shadow:var(--shadow);font-size:.8rem}
+.float-card b{display:block;color:var(--mint);font-size:1.05rem}
+.float-card.one{top:53px;left:0}.float-card.two{right:0;top:125px}.float-card.three{bottom:48px;left:18px}
+@keyframes orbitSpin{to{transform:rotateX(68deg) rotateZ(338deg)}}
+@keyframes float{50%{transform:translateY(-12px) rotateX(8deg) rotateZ(-5deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(184,242,138,0)}}
+@keyframes travel{to{stroke-dashoffset:-1000}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+section{padding:76px 0}
+.section-head{max-width:760px;margin-bottom:28px}
+.section-head h2{font-size:clamp(2rem,4vw,3.15rem);line-height:1.08;letter-spacing:-.045em;margin:10px 0 13px}
+.section-head p{color:var(--muted);margin:0}
+.section-topline{display:flex;align-items:end;justify-content:space-between;gap:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:linear-gradient(145deg,rgba(17,33,54,.94),rgba(10,24,41,.96));border:1px solid var(--line);border-radius:var(--radius);padding:23px;box-shadow:0 15px 45px rgba(0,0,0,.12);min-width:0;position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;width:160px;height:160px;right:-100px;top:-100px;border-radius:50%;background:rgba(93,225,232,.06);filter:blur(5px);pointer-events:none}
+.card h3{margin:3px 0 5px;font-size:1.13rem}
+.muted{color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:7px;color:var(--cyan);font-size:.7rem;letter-spacing:.14em;font-weight:850;text-transform:uppercase}
+.tag:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:18px}
+.metric{padding:17px;border-radius:16px;background:rgba(20,38,61,.82);border:1px solid var(--line)}
+.metric small{color:var(--muted);font-size:.75rem}
+.metric strong{display:block;font-size:1.65rem;letter-spacing:-.04em;margin:3px 0;color:var(--mint)}
+.metric em{font-style:normal;font-size:.73rem;color:var(--cyan)}
+.chart{width:100%;height:250px;display:block;margin-top:12px}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.76rem}
+.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:20px}
+.control{background:rgba(20,38,61,.72);border:1px solid var(--line);border-radius:15px;padding:15px}
+.control label{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;color:#cbd9e8}
+.control output{color:var(--mint);font-weight:800;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--cyan);margin:13px 0 3px;cursor:pointer}
+.result-panel{margin-top:17px;border:1px solid rgba(93,225,232,.25);background:linear-gradient(110deg,rgba(18,57,70,.5),rgba(20,38,61,.55));border-radius:17px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.result-panel strong{display:block;color:var(--mint);font-size:2rem;line-height:1.2}
+.result-panel p{margin:4px 0 0;color:var(--muted);font-size:.82rem}
+.status-chip{padding:7px 10px;border-radius:99px;border:1px solid rgba(184,242,138,.3);color:var(--mint);font-size:.75rem;white-space:nowrap}
+.select-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select{background:#0b192b;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:10px 12px;outline:none}
+.scenario-result{padding:16px;border-radius:15px;background:rgba(169,155,255,.08);border:1px solid rgba(169,155,255,.22);margin-top:15px}
+.scenario-result h4{margin:0 0 5px;color:var(--violet)}
+.scenario-result p{margin:0;color:#c3cfe0;font-size:.88rem}
+.factory-stage{background:radial-gradient(ellipse at 50% 55%,#1b3b57 0, #0a192b 68%);border:1px solid var(--line);border-radius:20px;min-height:390px;position:relative;overflow:hidden;display:grid;place-items:center;perspective:1100px}
+.factory-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:34px 34px;transform:perspective(400px) rotateX(58deg) scale(1.7) translateY(80px);transform-origin:center bottom;opacity:.45}
+.factory-scene{width:min(660px,90%);height:280px;position:relative;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-28deg);transition:transform .65s cubic-bezier(.2,.8,.2,1);z-index:1}
+.factory-floor{position:absolute;inset:12px 20px 5px;background:linear-gradient(135deg,#132d43,#0c2033);border:1px solid #3b6a7b;transform:translateZ(-8px);box-shadow:22px 22px 0 rgba(0,0,0,.22)}
+.machine{position:absolute;bottom:50px;width:130px;height:115px;border:2px solid rgba(135,226,232,.75);background:linear-gradient(90deg,#15516b,#27869a);box-shadow:13px 13px 0 #081a2a,0 0 24px rgba(93,225,232,.12);transform-style:preserve-3d}
+.machine:before{content:"";position:absolute;left:0;top:-28px;width:100%;height:26px;background:#62c9d2;transform:skewX(-45deg);transform-origin:bottom}
+.machine:after{content:"";position:absolute;right:-27px;top:-14px;width:25px;height:100%;background:#12415a;transform:skewY(-45deg);transform-origin:left}
+.machine.m2{left:calc(50% - 65px);height:90px;background:linear-gradient(90deg,#504a91,#8276c5);border-color:#c0b7ff}
+.machine.m2:before{background:#a99bff}
+.machine.m3{right:3%;height:130px;background:linear-gradient(90deg,#456b3d,#80ad59);border-color:#b8f28a}
+.machine.m3:before{background:#b8f28a}
+.machine.m1{left:3%}
+.machine-label{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#b9d4e5;font-size:12px;letter-spacing:.08em;transform:translateZ(20px)}
+.conveyor{position:absolute;left:8%;right:8%;height:31px;bottom:25px;background:linear-gradient(#52677b,#1b2c40);border:2px solid #89a6bb;transform:translateZ(15px);overflow:hidden}
+.conveyor:after{content:"";position:absolute;inset:7px;background:repeating-linear-gradient(90deg,var(--cyan) 0 15px,transparent 15px 34px);animation:conveyorMove 1.5s linear infinite}
+@keyframes conveyorMove{to{background-position:34px 0}}
+.product-box{position:absolute;left:20%;bottom:70px;width:28px;height:28px;background:linear-gradient(135deg,#ffd28a,#d88e55);border:1px solid #ffe0ac;transform:translateZ(35px);animation:boxMove 7s linear infinite}
+@keyframes boxMove{0%{left:12%;opacity:0}8%{opacity:1}85%{left:82%;opacity:1}100%{left:88%;opacity:0}}
+.factory-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.stage-key{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.78rem}
+.stage-key span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--cyan);margin-right:6px}
+.stage-key span:nth-child(2):before{background:var(--violet)}.stage-key span:nth-child(3):before{background:var(--mint)}
+.supply-map{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.supply-node{position:relative;text-align:center;padding:19px 10px;border:1px solid var(--line);border-radius:16px;background:rgba(20,38,61,.75);z-index:1}
+.supply-node .emoji{font-size:1.8rem;display:block;margin-bottom:5px}
+.supply-node b{display:block;font-size:.9rem}.supply-node small{color:var(--muted)}
+.supply-node.active{border-color:rgba(93,225,232,.6);box-shadow:0 0 25px rgba(93,225,232,.12)}
+.supply-node.active:after{content:"LIVE";position:absolute;right:8px;top:8px;font-size:.56rem;color:var(--mint);letter-spacing:.1em}
+.supply-node.active .emoji{animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-5px)}}
+.supply-progress{height:5px;background:#20334a;border-radius:99px;margin:17px 0 0;overflow:hidden}
+.supply-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--mint));border-radius:99px;transition:width .5s}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{padding:19px;border-radius:17px;border:1px solid var(--line);background:rgba(16,31,51,.7)}
+.step-num{font-size:.75rem;color:var(--cyan);letter-spacing:.13em;font-weight:900}
+.step h3{margin:7px 0}.step p{margin:0;color:var(--muted);font-size:.87rem}
+.pill{display:inline-block;border:1px solid var(--line);color:#c2d2e5;padding:6px 10px;border-radius:99px;font-size:.76rem;margin:4px 4px 0 0}
+.disclaimer{border-left:3px solid var(--amber);padding:10px 14px;color:var(--muted);font-size:.8rem;background:rgba(255,200,120,.055);border-radius:0 10px 10px 0;margin-top:16px}
+.footer{padding:36px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.backtop{color:var(--cyan)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.navlinks{gap:13px}.hero{gap:20px}.metric-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ .nav{height:66px}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 4%;background:#0b1728;border-bottom:1px solid var(--line);flex-direction:column}
+ .navlinks.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}
+ .hero{grid-template-columns:1fr;padding:55px 0 38px;gap:8px}.hero-visual{min-height:340px}.orbit-wrap{height:340px}.orbit-ring{width:250px;height:250px}.orbit-ring.r2{width:315px;height:315px}.ai-core{width:112px;height:112px}
+ .float-card.one{left:0;top:24px}.float-card.two{right:0;top:90px}.float-card.three{bottom:20px}
+ section{padding:56px 0}.grid,.grid.three{grid-template-columns:1fr}.control-grid{grid-template-columns:1fr}
+ .supply-map{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.factory-stage{min-height:320px}.factory-scene{transform:scale(.78) rotateX(58deg) rotateZ(-28deg)}
+ .section-topline{align-items:start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap nav">
+  <a class="brand" href="#home" aria-label="Neha Ishfaq home"><span class="brand-mark">N</span><span>NEHA<span>.</span>ISHFAQ</span></a>
+  <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+   <a href="#insights">Insights</a><a href="#simulator">Simulator</a><a href="#digital-twin">3D Factory</a><a href="#supply-chain">Supply Chain</a><a href="#roadmap">My Vision</a>
+  </nav>
+  <a class="nav-cta" href="#simulator">Explore the Lab ↗</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+ </div>
+</header>
+
+<main id="home">
+<section class="wrap hero">
+ <div class="reveal">
+  <div class="eyebrow">AI · FOOD BUSINESS · INNOVATION LAB</div>
+  <h1>Making food business <span class="gradient-text">smarter.</span></h1>
+  <p class="lead">Exploring how Artificial Intelligence can help food businesses understand demand, make better inventory decisions, reduce avoidable waste and build more resilient supply chains.</p>
+  <div class="hero-actions"><a class="btn" href="#simulator">Launch the simulator ↘</a><a class="btn secondary" href="#insights">Explore the insights</a></div>
+  <div class="trust-line"><span>Interactive learning prototype</span><span>Responsible AI mindset</span><span>Built for real-world problem discovery</span></div>
+ </div>
+ <div class="hero-visual reveal" aria-label="Animated AI concept illustration">
+  <div class="glow"></div><div class="orbit-wrap">
+   <div class="orbit-ring"></div><div class="orbit-ring r2"></div><div class="ai-core">AI</div>
+   <div class="float-card one">Demand signal<b>+18% trend</b></div>
+   <div class="float-card two">Inventory health<b>Monitored live</b></div>
+   <div class="float-card three">Decision support<b>Human in control</b></div>
+  </div>
+ </div>
+</section>
+
+<section id="insights" class="wrap">
+ <div class="section-topline">
+  <div class="section-head reveal"><div class="eyebrow">01 / BUSINESS INTELLIGENCE</div><h2>Turn business signals into <span class="gradient-text">clearer decisions.</span></h2><p>Explore illustrative demand and stock patterns. These sample datasets demonstrate the kinds of signals a food business dashboard could track.</p></div>
+  <div class="select-row"><span class="muted">View dataset</span><select id="datasetSelect" aria-label="Choose sample dataset"><option value="week">Weekly overview</option><option value="peak">Peak season example</option><option value="steady">Steady demand example</option></select></div>
+ </div>
+ <div class="metric-grid reveal">
+  <div class="metric"><small>Sample weekly demand</small><strong id="metricDemand">3,420</strong><em>units · illustrative</em></div>
+  <div class="metric"><small>Inventory coverage</small><strong id="metricCoverage">4.8 days</strong><em>example estimate</em></div>
+  <div class="metric"><small>Forecast direction</small><strong id="metricTrend">↗ 12%</strong><em>versus prior period</em></div>
+  <div class="metric"><small>Stock attention</small><strong id="metricAttention">2 items</strong><em>sample low-stock flags</em></div>
+ </div>
+ <div class="grid" style="margin-top:18px">
+  <article class="card reveal"><span class="tag">DEMAND FORECAST</span><h3>Weekly product demand</h3><p class="muted">Sample sales units across seven days</p><canvas id="demandChart" class="chart" role="img" aria-label="Line chart showing sample demand by day"></canvas><div class="chart-legend"><span><i class="legend-dot" style="background:var(--cyan)"></i>Observed demand</span><span><i class="legend-dot" style="background:var(--mint)"></i>Trend markers</span></div></article>
+  <article class="card reveal"><span class="tag">INVENTORY HEALTH</span><h3>Stock by category</h3><p class="muted">Illustrative inventory availability index</p><canvas id="stockChart" class="chart" role="img" aria-label="Bar chart showing sample inventory by category"></canvas><div class="chart-legend"><span><i class="legend-dot" style="background:var(--violet)"></i>Availability index</span><span>0–100 scale</span></div></article>
+ </div>
+ <p class="disclaimer">Demo data notice: all chart values and dashboard metrics on this page are fictional examples for demonstration. Connect verified, permission-based business data before using this approach operationally.</p>
+</section>
+
+<section id="simulator" class="wrap">
+ <div class="section-head reveal"><div class="eyebrow">02 / INTERACTIVE BUSINESS SIMULATOR</div><h2>What happens when <span class="gradient-text">demand changes?</span></h2><p>Change the operating conditions and see how an example replenishment rule responds. This makes the trade-offs visible instead of hiding them inside a number.</p></div>
+ <div class="card reveal">
+  <div class="control-grid">
+   <div class="control"><label for="demand">Expected demand <output id="demandVal">500 units</output></label><input id="demand" type="range" min="100" max="1500" step="25" value="500"></div>
+   <div class="control"><label for="stock">Current stock <output id="stockVal">420 units</output></label><input id="stock" type="range" min="0" max="1600" step="20" value="420"></div>
+   <div class="control"><label for="buffer">Safety buffer <output id="bufferVal">10%</output></label><input id="buffer" type="range" min="0" max="35" step="1" value="10"></div>
+   <div class="control"><label for="delay">Supplier delay <output id="delayVal">2 days</output></label><input id="delay" type="range" min="0" max="14" step="1" value="2"></div>
+  </div>
+  <div class="result-panel" aria-live="polite"><div><span class="tag">SUGGESTED REPLENISHMENT</span><strong id="replenishResult">142 units</strong><p id="replenishNote">The illustrative rule indicates a possible stock gap.</p></div><span class="status-chip" id="stockStatus">Review required</span></div>
+  <p class="muted" style="font-size:.8rem;margin:14px 0 0">Model logic: expected demand + safety buffer + a simple delay allowance − current stock. This is a transparent teaching formula, not a validated forecasting model or purchasing recommendation.</p>
+ </div>
+ <div class="grid" style="margin-top:18px">
+  <div class="card reveal"><span class="tag">SCENARIO PLAYGROUND</span><h3>Test a business situation</h3><p class="muted">Choose a scenario to explore the likely operational pressure points.</p>
+   <div class="select-row" style="margin-top:15px"><select id="scenarioSelect" aria-label="Choose a business scenario"><option value="spike">Unexpected demand spike</option><option value="delay">Supplier delivery delay</option><option value="waste">Perishable stock approaching expiry</option><option value="quiet">Demand suddenly slows</option></select><button class="btn small" id="runScenario">Run scenario ↗</button></div>
+   <div class="scenario-result" id="scenarioResult" aria-live="polite"><h4>Scenario insight</h4><p>Choose a scenario and run it to see an example response plan.</p></div>
+  </div>
+  <div class="card reveal"><span class="tag">DECISION CHECKLIST</span><h3>Before acting on a signal</h3><p class="muted">A useful AI tool supports decisions; it does not replace business judgement.</p>
+   <ul class="muted" style="padding-left:20px;margin-bottom:0"><li>Check recent sales and seasonal context.</li><li>Confirm stock counts and expiry dates.</li><li>Review supplier lead times and capacity.</li><li>Have a person approve operational changes.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="digital-twin" class="wrap">
+ <div class="section-head reveal"><div class="eyebrow">03 / 3D-STYLE DIGITAL TWIN</div><h2>Explore a <span class="gradient-text">food production line.</span></h2><p>Rotate the conceptual production environment and watch a product move through the stages. This is a lightweight CSS 3D illustration—not a measured model of a real factory.</p></div>
+ <div class="card reveal">
+  <div class="factory-stage">
+   <div class="factory-scene" id="factoryScene">
+    <div class="factory-floor"></div>
+    <div class="machine m1"></div><div class="machine m2"></div><div class="machine m3"></div>
+    <div class="conveyor"></div><div class="product-box"></div>
+    <div class="machine-label">PRODUCTION　　PACKAGING　　COLD STORAGE</div>
+   </div>
+  </div>
+  <div class="factory-controls"><div class="stage-key"><span>Production</span><span>Packaging</span><span>Storage</span></div><div class="select-row"><button class="btn secondary small" id="rotateFactory">↻ Rotate view</button><button class="btn secondary small" id="pauseFactory" aria-pressed="false">Ⅱ Pause animation</button></div></div>
+ </div>
+</section>
+
+<section id="supply-chain" class="wrap">
+ <div class="section-head reveal"><div class="eyebrow">04 / CONNECTED SUPPLY CHAIN</div><h2>Follow the product's <span class="gradient-text">journey.</span></h2><p>Move through the supply chain to see where better visibility and timely information can support people making operational decisions.</p></div>
+ <div class="card reveal">
+  <div class="supply-map" id="supplyMap">
+   <div class="supply-node active"><span class="emoji">🌾</span><b>Suppliers</b><small>Raw materials</small></div>
+   <div class="supply-node"><span class="emoji">🏭</span><b>Production</b><small>Processing</small></div>
+   <div class="supply-node"><span class="emoji">📦</span><b>Warehouse</b><small>Stock visibility</small></div>
+   <div class="supply-node"><span class="emoji">🛒</span><b>Customers</b><small>Demand signals</small></div>
+  </div>
+  <div class="supply-progress"><span id="supplyProgress"></span></div>
+  <div class="factory-controls"><p class="muted" id="supplyText" aria-live="polite">Stage 1: suppliers provide ingredients and materials. Useful signals include availability, quality checks and delivery estimates.</p><div class="select-row"><button class="btn secondary small" id="prevStage">← Previous</button><button class="btn small" id="nextStage">Next stage →</button><button class="btn secondary small" id="autoJourney" aria-pressed="false">▶ Auto journey</button></div></div>
+ </div>
+</section>
+
+<section id="roadmap" class="wrap">
+ <div class="section-head reveal"><div class="eyebrow">05 / MY PROFESSIONAL DIRECTION</div><h2>From an industry problem to a <span class="gradient-text">useful AI prototype.</span></h2><p>My goal is to learn from food businesses, validate one meaningful problem and build a small solution whose value can be measured.</p></div>
+ <div class="steps reveal">
+  <article class="step"><div class="step-num">01 / DISCOVER</div><h3>Listen to the industry</h3><p>Speak with willing business owners and understand where delays, waste or uncertainty occur.</p></article>
+  <article class="step"><div class="step-num">02 / VALIDATE</div><h3>Define one problem</h3><p>Use permission-based, anonymized sample data and agree on a measurable success criterion.</p></article>
+  <article class="step"><div class="step-num">03 / PROTOTYPE</div><h3>Build and evaluate</h3><p>Create a baseline dashboard or model, test it carefully and improve it with user feedback.</p></article>
+ </div>
+ <div class="grid" style="margin-top:18px">
+  <div class="card reveal"><span class="tag">TECHNOLOGY TOOLKIT</span><h3>Skills I am developing</h3><div style="margin-top:12px"><span class="pill">Python</span><span class="pill">Data analysis</span><span class="pill">Machine learning</span><span class="pill">Time-series forecasting</span><span class="pill">Data visualization</span><span class="pill">Dashboard design</span><span class="pill">Responsible AI</span></div></div>
+  <div class="card reveal"><span class="tag">IMPACT PRINCIPLES</span><h3>Technology with purpose</h3><p class="muted">Useful AI should be understandable, tested against a baseline, respectful of data privacy and designed to assist—not silently replace—people's decisions.</p><p class="muted" style="margin-bottom:0">Industry examples are for learning and case-study discussion only. This project does not claim a partnership with any company or access to its internal data.</p></div>
+ </div>
+</section>
+</main>
+
+<footer class="footer"><div class="wrap footer-inner"><div><strong style="color:var(--text)">NEHA ISHFAQ</strong> · AI for Food Business Innovation Lab<br><span>Interactive concept portfolio · 2026</span></div><div>Built around curiosity, responsible AI and real-world problem discovery. <a class="backtop" href="#home">Back to top ↑</a></div></div></footer>
+
+<script>
+(() => {
+ 'use strict';
+ const $ = id => document.getElementById(id);
+ const datasets = {
+  week:{demand:[38,46,43,58,55,76,84],stock:[75,48,88,35],total:'3,420',coverage:'4.8 days',trend:'↗ 12%',attention:'2 items'},
+  peak:{demand:[45,51,59,68,77,91,96],stock:[62,39,71,28],total:'4,180',coverage:'3.1 days',trend:'↗ 24%',attention:'3 items'},
+  steady:{demand:[56,54,57,55,58,56,59],stock:[82,76,79,68],total:'3,060',coverage:'6.2 days',trend:'↗ 2%',attention:'1 item'}
+ };
+ let currentData=datasets.week;
+ const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+ function setupCanvas(canvas){
+  const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.max(1,Math.floor(rect.width*dpr));canvas.height=Math.max(1,Math.floor(rect.height*dpr));
+  const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx,w:rect.width,h:rect.height};
+ }
+ function drawLine(){
+  const c=$('demandChart');if(!c)return;const {ctx,w,h}=setupCanvas(c);ctx.clearRect(0,0,w,h);
+  const vals=currentData.demand,p={l:34,r:16,t:20,b:31},cw=w-p.l-p.r,ch=h-p.t-p.b;
+  ctx.font='11px system-ui';ctx.textBaseline='middle';
+  for(let i=0;i<5;i++){const y=p.t+i*ch/4;ctx.strokeStyle='rgba(155,190,224,.13)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();ctx.fillStyle='#8196ad';ctx.fillText(String(100-i*25),5,y);}
+  const pts=vals.map((v,i)=>({x:p.l+i*cw/(vals.length-1),y:p.t+ch-(v/100)*ch}));
+  const grad=ctx.createLinearGradient(0,p.t,0,h);grad.addColorStop(0,'rgba(93,225,232,.22)');grad.addColorStop(1,'rgba(93,225,232,0)');
+  ctx.beginPath();pts.forEach((pt,i)=>i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y));ctx.lineTo(pts[pts.length-1].x,h-p.b);ctx.lineTo(pts[0].x,h-p.b);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+  ctx.beginPath();pts.forEach((pt,i)=>i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y));ctx.strokeStyle=css('--cyan');ctx.lineWidth=3;ctx.lineJoin='round';ctx.stroke();
+  pts.forEach(pt=>{ctx.beginPath();ctx.arc(pt.x,pt.y,4,0,Math.PI*2);ctx.fillStyle=css('--mint');ctx.fill();ctx.strokeStyle='#102238';ctx.lineWidth=2;ctx.stroke();});
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach((d,i)=>{ctx.fillStyle='#9aadc4';ctx.textAlign='center';ctx.fillText(d,p.l+i*cw/6,h-10);});
+ }
+ function drawBars(){
+  const c=$('stockChart');if(!c)return;const {ctx,w,h}=setupCanvas(c);ctx.clearRect(0,0,w,h);
+  const vals=currentData.stock,names=['Dairy','Bakery','Drinks','Snacks'],p={l:28,r:16,t:18,b:34},ch=h-p.t-p.b;
+  for(let i=0;i<5;i++){const y=p.t+i*ch/4;ctx.strokeStyle='rgba(155,190,224,.13)';ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();}
+  const colors=[css('--cyan'),css('--violet'),css('--mint'),css('--amber')],slot=(w-p.l-p.r)/4,bw=Math.min(42,slot*.5);
+  vals.forEach((v,i)=>{const x=p.l+slot*i+(slot-bw)/2,barH=v/100*ch,y=p.t+ch-barH;const g=ctx.createLinearGradient(0,y,0,h-p.b);g.addColorStop(0,colors[i]);g.addColorStop(1,'rgba(80,120,150,.35)');ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(x,y,bw,barH,7);ctx.fill();ctx.fillStyle='#dce9f7';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(v+'%',x+bw/2,y-8);ctx.fillStyle='#9aadc4';ctx.font='11px system-ui';ctx.fillText(names[i],x+bw/2,h-12);});
+ }
+ function updateDataset(){
+  currentData=datasets[$('datasetSelect').value]||datasets.week;
+  $('metricDemand').textContent=currentData.total;$('metricCoverage').textContent=currentData.coverage;
+  $('metricTrend').textContent=currentData.trend;$('metricAttention').textContent=currentData.attention;
+  drawLine();drawBars();
+ }
+ function simulate(){
+  const d=+$('demand').value,s=+$('stock').value,b=+$('buffer').value,l=+$('delay').value;
+  $('demandVal').textContent=d.toLocaleString()+' units';$('stockVal').textContent=s.toLocaleString()+' units';
+  $('bufferVal').textContent=b+'%';$('delayVal').textContent=l+' days';
+  const delayAllowance=Math.ceil((d/7)*l*.35),target=Math.ceil(d*(1+b/100)+delayAllowance),qty=Math.max(0,target-s);
+  $('replenishResult').textContent=qty.toLocaleString()+' units';
+  let note,status;
+  if(qty===0){note='Current stock covers this illustrative target. Check expiry dates and storage capacity.';status='Stock covers target';}
+  else if(qty>d*.5){note='The example indicates a substantial stock gap. Check supplier capacity and avoid over-ordering perishables.';status='High attention';}
+  else{note='The example indicates a possible stock gap. Review lead time, expiry and actual sales before acting.';status='Review required';}
+  $('replenishNote').textContent=note;$('stockStatus').textContent=status;
+ }
+ const scenarioCopy={
+  spike:['Demand spike detected','Compare the rise with promotions, weather, local events and recent sales. Re-check stock for fast-moving products, then let a planner approve any replenishment change.'],
+  delay:['Supplier delay detected','Identify which products depend on the delayed delivery. Check available cover, alternate approved suppliers and customer commitments; communicate changes early.'],
+  waste:['Expiry risk identified','Review batch dates and storage conditions. Consider safe, policy-compliant stock rotation or approved redistribution options, and record the outcome to improve future planning.'],
+  quiet:['Demand slowdown detected','Avoid automatically increasing orders. Review recent demand, reduce or pause future replenishment where appropriate, and monitor whether the change is temporary or sustained.']
+ };
+ function runScenario(){const data=scenarioCopy[$('scenarioSelect').value];$('scenarioResult').innerHTML='<h4>'+data[0]+'</h4><p>'+data[1]+'</p>';}
+ ['demand','stock','buffer','delay'].forEach(id=>$(id).addEventListener('input',simulate));
+ $('datasetSelect').addEventListener('change',updateDataset);
+ $('runScenario').addEventListener('click',runScenario);
+ let rotation=0;$('rotateFactory').addEventListener('click',()=>{rotation+=45;$('factoryScene').style.transform=`rotateX(58deg) rotateZ(${-28+rotation}deg)`;});
+ let paused=false;$('pauseFactory').addEventListener('click',()=>{paused=!paused;document.querySelector('.product-box').style.animationPlayState=paused?'paused':'running';document.querySelector('.conveyor').style.animationPlayState=paused?'paused':'running';$('pauseFactory').textContent=paused?'▶ Resume animation':'Ⅱ Pause animation';$('pauseFactory').setAttribute('aria-pressed',String(paused));});
+ const stages=[
+  'Stage 1: suppliers provide ingredients and materials. Useful signals include availability, quality checks and delivery estimates.',
+  'Stage 2: production transforms ingredients into products. Teams can monitor schedules, process quality and planned output.',
+  'Stage 3: the warehouse tracks quantities, batches and expiry dates. Accurate records help teams understand stock availability.',
+  'Stage 4: customers create demand signals through orders and sales. Those signals can inform the next planning cycle.'
+ ];
+ let stage=0,journeyTimer=null;
+ function showStage(){document.querySelectorAll('.supply-node').forEach((n,i)=>n.classList.toggle('active',i===stage));$('supplyProgress').style.width=(stage/3*100)+'%';$('supplyText').textContent=stages[stage];}
+ function stopJourney(){if(journeyTimer){clearInterval(journeyTimer);journeyTimer=null;}$('autoJourney').textContent='▶ Auto journey';$('autoJourney').setAttribute('aria-pressed','false');}
+ $('nextStage').addEventListener('click',()=>{stage=Math.min(3,stage+1);showStage();});
+ $('prevStage').addEventListener('click',()=>{stage=Math.max(0,stage-1);showStage();});
+ $('autoJourney').addEventListener('click',()=>{if(journeyTimer){stopJourney();return;}if(stage===3)stage=0;showStage();$('autoJourney').textContent='Ⅱ Pause journey';$('autoJourney').setAttribute('aria-pressed','true');journeyTimer=setInterval(()=>{if(stage>=3){stopJourney();return;}stage++;showStage();},1800);});
+ $('menuBtn').addEventListener('click',()=>{const open=$('navlinks').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',String(open));});
+ document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{$('navlinks').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false');}));
+ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:.12});
+ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+ updateDataset();simulate();runScenario();showStage();
+ let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{drawLine();drawBars();},120);});
+})();
+</script>
+</body>
+</html>
