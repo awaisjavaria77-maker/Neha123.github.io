@@ -364,7 +364,7 @@ let inp=document.getElementById('i');let t=inp.value;if(!t) return;
 document.getElementById('m').innerHTML+=`<div style='text-align:right;background:#ffe0e0;padding:5px;margin:5px'>${t}</div>`;inp.value='';
 let r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=AQ.Ab8RN6LiqpCt4NZFiVhfHpkXW1z1vbdVzpOAwBNXAXq9Wo81FA,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:`Tum Neha ki food business assistant ho, Roman Urdu me jawab do. Menu: Biryani, Pizza, Burger. Sawal: ${t}`}]}]})});
 let d=await r.json();let ans=d.candidates[0].content.parts[0].text;
-document.getElementById('m').innerHTML+=`<div style='background:#f1f1f1;padding:5px;margin:5px'>${ans}</div>`;
+document.getElementById('m').innerHTML+=`<div style='background:#f1f1f1; color:black;font-weight:bold;font-size:16px;padding:5pxpadding:5px;margin:5px'>${ans}</div>`;
 }
 </script>
 </body><!-- CHATBOT -->
