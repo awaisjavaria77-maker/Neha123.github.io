@@ -350,5 +350,31 @@ select{background:#0b192b;border:1px solid var(--line);color:var(--text);border-
  let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{drawLine();drawBars();},120);});
 })();
 </script>
-</body>
+  </body><!-- CHATBOT -->
+<button onclick="document.getElementById('c').style.display='block'" style="position:fixed;bottom:20px;right:20px;background:#ff5a5a;color:white;border:none;padding:15px;border-radius:50px;z-index:9999">💬 Neha AI</button>
+<div id="c" style="display:none;position:fixed;bottom:80px;right:20px;width:320px;height:400px;background:white;border-radius:15px;box-shadow:0 0 10px #aaa;z-index:9999;padding:10px">
+<div style="background:#ff5a5a;color:white;padding:10px;text-align:center">Neha AI 🍔 <span onclick="document.getElementById('c').style.display='none'" style="float:right;cursor:pointer">X</span></div>
+<div id="m" style="height:280px;overflow:auto;padding:5px;font-size:14px">Assalam-o-Alaikum! Menu ya order poochein!</div>
+<input id="i" placeholder="Likhein..." style="width:75%;padding:8px" />
+<button onclick="s()" style="background:#ff5a5a;color:white;border:none;padding:8px">Send</button>
+</div>
+<script>
+async function s(){
+let inp=document.getElementById('i');let t=inp.value;if(!t) return;
+document.getElementById('m').innerHTML+=`<div style='text-align:right;background:#ffe0e0;padding:5px;margin:5px'>${t}</div>`;inp.value='';
+let r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=AQ.Ab8RN6JhhoIwQGUmog6xohQnG3Bw4qYuY53AYV-RAZ4cTl4qkw`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:`Tum Neha ki food business assistant ho, Roman Urdu me jawab do. Menu: Biryani, Pizza, Burger. Sawal: ${t}`}]}]})});
+let d=await r.json();let ans=d.candidates[0].content.parts[0].text;
+document.getElementById('m').innerHTML+=`<div style='background:#f1f1f1;padding:5px;margin:5px'>${ans}</div>`;
+}
+</script>
+</body><!-- CHATBOT -->
+<button onclick="document.getElementById('c').style.display='block'" style="position:fixed;bottom:20px;right:20px;background:#ff5a5a;color:white;border:none;padding:15px;border-radius:50px;z-index:9999">💬 Neha AI</button>
+<div id="c" style="display:none;position:fixed;bottom:80px;right:20px;width:320px;height:400px;background:white;border-radius:15px;box-shadow:0 0 10px #aaa;z-index:9999;padding:10px">
+<div style="background:#ff5a5a;color:white;padding:10px;text-align:center">Neha AI 🍔 <span onclick="document.getElementById('c').style.display='none'" style="float:right;cursor:pointer">X</span></div>
+<div id="m" style="height:280px;overflow:auto;padding:5px;font-size:14px">Assalam-o-Alaikum! Menu ya order poochein!</div>
+<input id="i" placeholder="Likhein..." style="width:75%;padding:8px" />
+<button onclick="s()" style="background:#ff5a5a;color:white;border:none;padding:8px">Send</button>
+</div>
+<script>
 </html>
+
